@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>GPGraff</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080d18;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    header {
+      padding: 22px;
+      background: #111b30;
+      border-bottom: 1px solid #263957;
+    }
+    h1 { margin: 0; color: #62d9ff; letter-spacing: 3px; }
+    p { color: #b7c5d8; }
+    main { padding: 25px 16px; }
+    .globe {
+      width: 230px;
+      height: 230px;
+      margin: 30px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #74dfff, #0875aa 45%, #061b45 75%);
+      box-shadow: 0 0 45px #0875aa88;
+      display: grid;
+      place-items: center;
+      font-size: 105px;
+    }
+    button {
+      background: #62d9ff;
+      color: #071321;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-weight: bold;
+      font-size: 16px;
+      margin: 8px;
+      cursor: pointer;
+    }
+    .panel {
+      max-width: 430px;
+      margin: 25px auto;
+      padding: 20px;
+      background: #111b30;
+      border-radius: 16px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 9px;
+      border: 1px solid #344965;
+      background: #081426;
+      color: white;
+    }
+    #message { color: #62d9ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GPGRAFF</h1>
+    <p>Le monde à travers vos photos</p>
+  </header>
+
+  <main>
+    <div class="globe">🌍</div>
+    <h2>Explore le monde</h2>
+    <p>Choisis un lieu et partage un souvenir.</p>
+
+    <section class="panel">
+      <h2>Ajouter un souvenir</h2>
+      <input id="title" placeholder="Titre de la photo">
+      <textarea id="comment" placeholder="Ton commentaire"></textarea>
+      <input id="photo" type="file" accept="image/*">
+      <input id="place" placeholder="Lieu ou adresse">
+      <select id="visibility">
+        <option value="public">Public</option>
+        <option value="amis">Amis</option>
+        <option value="private">Privé</option>
+      </select>
+      <button onclick="addMemory()">Ajouter</button>
+      <p id="message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Mes souvenirs</h2>
+      <div id="memories">Aucun souvenir pour le moment.</div>
+    </section>
+  </main>
+
+  <script>
+    function addMemory() {
+      const title = document.getElementById("title").value.trim();
+      const comment = document.getElementById("comment").value.trim();
+      const place = document.getElementById("place").value.trim();
+      const photo = document.getElementById("photo").files[0];
+      const visibility = document.getElementById("visibility").value;
+
+      if (!title || !place || !photo) {
+        document.getElementById("message").textContent =
+          "Ajoute un titre, un lieu et une photo.";
+        return;
+      }
+
+      const card = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const location = document.createElement("p");
+      location.textContent = place + " • " + visibility;
+      const description = document.createElement("p");
+      description.textContent = comment;
+      const image = document.createElement("img");
+      image.src = URL.createObjectURL(photo);
+      image.alt = title;
+      image.style.width = "100%";
+      image.style.borderRadius = "12px";
+
+      card.append(heading, location, description, image);
+      document.getElementById("memories").prepend(card);
+      document.getElementById("message").textContent =
+        "Souvenir ajouté sur cet appareil !";
+
+      document.getElementById("title").value = "";
+      document.getElementById("comment").value = "";
+      document.getElementById("place").value = "";
+      document.getElementById("photo").value = "";
+    }
+  </script>
+</body>
+</html>
